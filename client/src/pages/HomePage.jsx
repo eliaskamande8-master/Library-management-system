@@ -59,3 +59,11 @@ function HomePage() {
 }
 
 export default HomePage;
+import { useReadingList } from "../context/ReadingListContext";
+
+// Inside your book card or list item:
+const { dispatch } = useReadingList();
+
+<button onClick={() => dispatch({ type: "ADD_BOOK", payload: book })}>
+  Add to Reading List
+</button>
