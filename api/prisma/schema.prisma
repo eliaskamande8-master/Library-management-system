@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  RETURNED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id             Int             @id @default(autoincrement())
+  email          String          @unique
+  password       String
+  name           String
+  role           Role            @default(USER)
+  borrowRequests BorrowRequest[]
+  bookings       Booking[]
+  createdAt      DateTime        @default(now())
+}
+
+model Genre {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  books Book[]
+}
+
+model Book {
+  id             Int             @id @default(autoincrement())
+  title          String
+  author         String
+  description    String?
+  coverUrl       String?
+  available      Boolean         @default(true)
+  genreId        Int?
+  genre          Genre?          @relation(fields: [genreId], references: [id])
+  borrowRequests BorrowRequest[]
+  createdAt      DateTime        @default(now())
+}
+
+model BorrowRequest {
+  id        Int          @id @default(autoincrement())
+  userId    Int
+  bookId    Int
+  status    BorrowStatus @default(PENDING)
+  user      User         @relation(fields: [userId], references: [id])
+  book      Book         @relation(fields: [bookId], references: [id])
+  createdAt DateTime     @default(now())
+}
+
+model Space {
+  id       Int       @id @default(autoincrement())
+  name     String
+  capacity Int
+  bookings Booking[]
+}
+
+model Booking {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  spaceId   Int
+  date      DateTime
+  status    BookingStatus @default(PENDING)
+  user      User          @relation(fields: [userId], references: [id])
+  space     Space         @relation(fields: [spaceId], references: [id])
+  createdAt DateTime      @default(now())
+}

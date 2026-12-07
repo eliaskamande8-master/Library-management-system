@@ -1,0 +1,9 @@
+{
+  "info": { "name": "Library Management System", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }, { "key": "token", "value": "" }],
+  "item": [
+    { "name": "Auth Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"admin@lib.com\",\"password\":\"admin123\"}" }, "url": "{{baseUrl}}/auth/login" } },
+    { "name": "Books List", "request": { "method": "GET", "url": "{{baseUrl}}/books" } },
+    { "name": "Spaces", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/spaces" } }
+  ]
+}
